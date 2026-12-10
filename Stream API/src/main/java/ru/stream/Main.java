@@ -1,6 +1,7 @@
 package ru.stream;
 
 import java.util.Map;
+import java.util.concurrent.ForkJoinPool;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -33,5 +34,17 @@ public class Main {
         for (Map.Entry<String, Double> pair : average.entrySet()) {
             System.out.println(pair.getKey() + ": " + pair.getValue());
         }
+
+        //practice 3
+        System.out.println();
+        System.out.println("practice 3");
+        int n = 5; // Вычисление факториала для числа 10
+
+        ForkJoinPool forkJoinPool = new ForkJoinPool();
+        FactorialTask factorialTask = new FactorialTask(n);
+
+        long result = forkJoinPool.invoke(factorialTask);
+
+        System.out.println("Факториал " + n + "! = " + result);
     }
 }
