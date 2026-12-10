@@ -1,5 +1,7 @@
 package ru.collection;
 
+import java.util.Map;
+
 public class Main {
     public static void main(String[] args) {
 
@@ -13,7 +15,7 @@ public class Main {
         }
         System.out.println();
 
-        String[] words = {"java", "spring", "maven"};
+        String[] words = {"Java", "Python", "Java", "C++", "Java", "Python"};
         ArrayMapper<String> strMapper = new ArrayMapper<>();
 
         String[] bigWords = strMapper.arrayMapping(words, String::toUpperCase);
@@ -22,5 +24,14 @@ public class Main {
             System.out.print(i + ", ");
         }
         System.out.println();
+
+        DuplicateCounter<String> counter = new DuplicateCounter<>();
+        Map<String, Long> map = counter.count(words);
+        for(Map.Entry<String, Long> pair : map.entrySet()){
+            System.out.println(pair.getKey()+": "+pair.getValue());
+        }
+
+
+
     }
 }
